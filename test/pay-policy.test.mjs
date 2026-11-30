@@ -579,10 +579,23 @@ test('repo: the LICENSE is the estate-declared Apache-2.0 (holder Flashy Labs); 
   assert.match(readFileSync(join(ROOT, 'SPEC.md'), 'utf8'), /Status: draft/);
 });
 
-test('repo: package.json is private, ESM, Node 22, dependency-free, and its scripts are the ones CI runs', () => {
+test('repo: package.json is publishable, ESM, Node 22, dependency-free, and its scripts are the ones CI runs', () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, '@flashylabs/agentpay');
-  assert.equal(pkg.private, true);
+  // This pin used to read `private: true`. It was the honest answer while the
+  // format had no consumer who could install it; it stopped being the honest
+  // answer the moment somebody outside the estate was told to vendor the
+  // checker by hand because there was no package. Flipping it is a decision,
+  // so it stays pinned — in the open direction now, with the two fields that
+  // decide WHERE it goes and WHAT travels asserted beside it, because a public
+  // publish with no `files` list shipped the whole repository (119 files, the
+  // site and the brand kit included) and a publish with no registry goes
+  // wherever the runner's .npmrc points.
+  assert.equal(pkg.private, false);
+  assert.equal(pkg.publishConfig.access, 'public');
+  assert.equal(pkg.publishConfig.registry, 'https://registry.npmjs.org/');
+  assert.deepEqual(pkg.files, ['vendor-pay-policy.mjs', 'schema', 'vectors', 'SPEC.md']);
+  assert.equal(pkg.license, 'Apache-2.0');
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.engines.node, '>=22');
   for (const f of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) assert.equal(pkg[f], undefined);

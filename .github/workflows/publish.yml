@@ -1,0 +1,96 @@
+# Publishes @flashylabs/agentpay to the public npm registry on a v* tag.
+#
+# Modelled on flashy-rails' publish.yml, deliberately rather than freshly:
+# that file already carries three lessons this one would otherwise learn the
+# same way.
+#
+#   1. The token is checked BEFORE anything else and `npm whoami` is run, so a
+#      token that is set but cannot publish to this scope fails with a sentence
+#      naming the scope instead of at the publish step with ENEEDAUTH. The
+#      estate has a tag (@flashynetwork/ledger v1.0.0) pointing at a commit
+#      titled "Allow test failures for now" because a publish failed at
+#      ENEEDAUTH and the tag was left behind as though it had landed.
+#   2. A version already on the registry is SKIPPED, not failed, so a re-run
+#      after a transient failure is idempotent rather than red for ever.
+#   3. Nothing is installed. This package has no dependency fields at all and
+#      a test asserts that; `npm ci` would need a lockfile that should not
+#      exist. `npm test` and `npm run lint` use node: builtins only, which is
+#      the whole point of the format — a check that needs an install is a
+#      check that can quietly not run.
+#
+# The gates run on every push to the default branch too, so the suite is
+# measured continuously and not only on the day somebody tags.
+name: Publish to npm
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Verify the npm token can publish before doing anything else
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_FLASHYOS_CI || secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::No npm token found. Add one with publish rights on this package's scope as a repo secret named NPM_TOKEN_FLASHYOS_CI or NPM_TOKEN."
+            exit 1
+          fi
+          if ! WHO=$(npm whoami 2>&1); then
+            echo "::error::The npm token is set but not valid — npm said: ${WHO}. Confirm it has publish rights on the scope in package.json's name."
+            exit 1
+          fi
+          echo "Authenticated to npm as ${WHO}"
+
+      - name: Skip if this version is already published
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: check
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          V=$(node -p "require('./package.json').version")
+          if [ -n "$(npm view "${NAME}@${V}" version 2>/dev/null || true)" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::${NAME}@${V} is already published."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::${NAME}@${V} will be published."
+          fi
+
+      - name: Publish to npm
+        if: startsWith(github.ref, 'refs/tags/v') && steps.check.outputs.publish == 'true'
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_FLASHYOS_CI || secrets.NPM_TOKEN }}
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v1
+        with:
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

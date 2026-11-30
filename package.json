@@ -1,7 +1,11 @@
 {
   "name": "@flashylabs/agentpay",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "description": "pay-policy/1 — the vendor-neutral payment-policy abstraction for agents: spec, JSON Schema, vectors, a dependency-free checker and a pure allow/deny/escalate evaluator. Not a wallet.",
   "type": "module",
   "main": "vendor-pay-policy.mjs",
@@ -9,6 +13,13 @@
   "bin": {
     "pay-policy": "vendor-pay-policy.mjs"
   },
+  "files": [
+    "vendor-pay-policy.mjs",
+    "schema",
+    "vectors",
+    "SPEC.md"
+  ],
+  "license": "Apache-2.0",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "lint": "node scripts/lint.mjs",
