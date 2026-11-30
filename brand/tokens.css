@@ -36,6 +36,7 @@
   --flashy-ember: #FF8A4C;  /* flashy.academy      — Learning and certification */
   --flashy-gold: #FFC93C;   /* flashy.gold         — Rewards and points economy */
   --flashy-cyan: #3ED8F0;   /* flashynetwork.com   — Infrastructure and partners */
+  --flashy-brass: #9A6A1F;  /* flashy.tools        — The workshop: tools, formats, instruments */
 
   /* Type — load via next/font/google so each site self-hosts the files
      (flashy-network's CSP forbids font CDNs; one pattern everywhere). */

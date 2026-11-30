@@ -1,6 +1,6 @@
 {
   "x-source": "flashyos/apps/marketing/src/lib/estateRing.ts ESTATE_RING (every live estate property); vendored copy, drift-tested by test/estate-ring.test.mjs",
-  "x-generated": "2026-09-30",
+  "x-generated": "2026-11-30",
   "properties": [
     {
       "domain": "gord.holdings",
@@ -106,8 +106,8 @@
     },
     {
       "domain": "flashy.financial",
-      "name": "Flashy Finance",
-      "role": "Consumer finance on the group’s own settlement rails — balances, payouts and redemption, without renting a processor to move value the estate already clears",
+      "name": "Flashy Financial",
+      "role": "A blockchain-agnostic wallet for the agent economy — custodial or non-custodial as the holder chooses — built to reach every chain and every agentic mesh network rather than one rail: balances, payouts and redemption on the group’s own settlement rails, without renting a processor to move value the estate already clears",
       "vertical": "consumer-apps"
     },
     {
@@ -167,13 +167,13 @@
     {
       "domain": "gda.group",
       "name": "GDA Group",
-      "role": "The disruptive-technology merchant bank, and GDA Capital’s home on the web",
+      "role": "The disruptive-technology private equity holding company, and GDA Capital’s home on the web",
       "vertical": "merchant-banking"
     },
     {
       "domain": "mlgblockchain.com",
       "name": "MLG Blockchain",
-      "role": "The bank’s engineering practice: how enterprises and governments buy and integrate what the group runs",
+      "role": "The firm’s engineering practice: how enterprises and governments buy and integrate what the group runs",
       "vertical": "merchant-banking"
     },
     {

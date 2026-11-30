@@ -21,6 +21,7 @@ published at flashygroup.com/flashy-brand-kit.
 | Flashy Academy | flashy-academy | Ember `#FF8A4C` | `--flashy-ember` | word `ACADEMY` |
 | Flashy Gold | flashy-gold | Flashy Gold `#FFC93C` | `--flashy-gold` | word `GOLD` |
 | Flashy Network | flashy-network | Wire Cyan `#3ED8F0` | `--flashy-cyan` | word `NETWORK` |
+| Flashy Tools | flashy-tools | Workshop Brass `#9A6A1F` | `--flashy-brass` | word `TOOLS` |
 | Claim Your Gold | ClaimYour.Gold | **endorsed brand — do not rebrand** | — | — |
 
 A property references its own accent as `--brand-accent` in its own
