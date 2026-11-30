@@ -156,6 +156,11 @@ node scripts/build-site.mjs   # regenerate site/ from site.config.json + the ven
 
 "Committed is not served": the authoritative check runs against the live domain after deploy (`npx @flashyos/conformance <domain> --level 2`). `vercel.json` sets the output directory to `site` with no framework; the canonical base is `https://flashylabs.github.io/agentpay/` until the property has its own domain.
 
+Releasing this package — the scope decision still open, the trap that makes a
+correct tag publish nothing, and what to run to confirm a publish actually
+landed — is [`RELEASING.md`](RELEASING.md), held by
+`test/release-tag.test.mjs`.
+
 Status: draft; the institutional front door was generated 2026-09-29. No adopter yet; nothing here has settled a real payment, and the format is not published as a standard.
 
 Licensed under Apache-2.0 (holder Flashy Labs); the estate register in flashyos `tools/estate-licences.mjs` is the authority.
